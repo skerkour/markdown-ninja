@@ -15,6 +15,7 @@ import (
 
 func (service *WebsitesService) CreateWebsite(ctx context.Context, input websites.CreateWebsiteInput) (website websites.Website, err error) {
 	httpCtx := httpctx.FromCtx(ctx)
+	accessToken := httpCtx.AccessToken
 
 	actorID, err := service.kernel.CurrentUserID(ctx)
 	if err != nil {
@@ -24,6 +25,10 @@ func (service *WebsitesService) CreateWebsite(ctx context.Context, input website
 	_, err = service.organizationsService.CheckUserIsStaff(ctx, service.db, actorID, input.OrganizationID)
 	if err != nil {
 		return
+	}
+
+	if accessToken == nil || !accessToken.IsAdmin {
+		return websites.Website{}, errs.InvalidArgument("website creation are current closed")
 	}
 
 	name := strings.TrimSpace(input.Name)
