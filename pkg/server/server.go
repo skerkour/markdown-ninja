@@ -218,6 +218,8 @@ func (server *server) run(ctx context.Context) (err error) {
 		tlsConfig := server.autocertManager.TLSConfig()
 		tlsConfig.GetCertificate = server.certManager.GetCertificate
 		tlsConfig.MinVersion = tls.VersionTLS13
+		tlsConfig.CurvePreferences = []tls.CurveID{tls.X25519MLKEM768, tls.SecP384r1MLKEM1024, tls.CurveP521}
+		tlsConfig.CipherSuites = []uint16{tls.TLS_AES_256_GCM_SHA384, tls.TLS_CHACHA20_POLY1305_SHA256}
 		httpServer.TLSConfig = tlsConfig
 
 		http3Server = &http3.Server{

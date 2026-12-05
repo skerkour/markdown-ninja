@@ -9,7 +9,7 @@ tool github.com/skerkour/stdx-go/tools/watchgod
 require (
 	github.com/alecthomas/chroma/v2 v2.27.0
 	github.com/aws/aws-sdk-go-v2 v1.49.0
-	github.com/aws/aws-sdk-go-v2/config v1.33.25
+	github.com/aws/aws-sdk-go-v2/config v1.33.26
 	github.com/aws/aws-sdk-go-v2/credentials v1.21.7
 	github.com/aws/aws-sdk-go-v2/service/s3 v1.117.1
 	github.com/aws/aws-sdk-go-v2/service/sesv2 v1.80.3
@@ -32,8 +32,8 @@ require (
 	github.com/tetratelabs/wazero v1.12.0
 	github.com/yuin/goldmark v1.8.7
 	github.com/zeebo/blake3 v0.2.4
-	golang.org/x/crypto v0.59.0
-	golang.org/x/exp v0.0.0-20261201173642-769317750722
+	golang.org/x/crypto v0.60.0
+	golang.org/x/exp v0.0.0-20261204235906-32bfc6760be1
 	golang.org/x/image v0.48.0
 	golang.org/x/mod v0.43.0
 	golang.org/x/net v0.63.0
