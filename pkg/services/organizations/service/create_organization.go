@@ -19,10 +19,15 @@ import (
 
 func (service *OrganizationsService) CreateOrganization(ctx context.Context, input organizations.CreateOrganizationInput) (ret organizations.CreateOrganizationOutput, err error) {
 	httpCtx := httpctx.FromCtx(ctx)
+	accessToken := httpCtx.AccessToken
 
 	actorID, err := service.kernel.CurrentUserID(ctx)
 	if err != nil {
 		return
+	}
+
+	if accessToken == nil || accessToken.IsAdmin == false {
+		return organizations.CreateOrganizationOutput{}, errs.InvalidArgument("organization creation are currently closed")
 	}
 
 	name := strings.TrimSpace(input.Name)

@@ -22,12 +22,16 @@ func (service *WebsitesService) CreateWebsite(ctx context.Context, input website
 		return
 	}
 
+	if accessToken == nil || accessToken.IsAdmin == false {
+		return websites.Website{}, errs.InvalidArgument("website creation are currently closed")
+	}
+
 	_, err = service.organizationsService.CheckUserIsStaff(ctx, service.db, actorID, input.OrganizationID)
 	if err != nil {
 		return
 	}
 
-	if accessToken == nil || !accessToken.IsAdmin {
+	if accessToken == nil || accessToken.IsAdmin == false {
 		return websites.Website{}, errs.InvalidArgument("website creation are current closed")
 	}
 
