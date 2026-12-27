@@ -10,6 +10,14 @@
   </div>
 
 
+  <div class="flex z-[100] w-full fixed items-center gap-x-6 bg-red-600 px-6 py-2.5 sm:px-3.5 sm:before:flex-1">
+    <p class="text-sm/6 text-center w-full text-white">
+      <strong class="font-semibold">
+        markdown.ninja is shutting down on 2027-03-21. <a href="https://docs.markdown.ninja">Learn more here.</a>
+      </strong>
+    </p>
+  </div>
+
   <div v-if="organizationPaymentDue" class="flex z-[100] w-full fixed items-center gap-x-6 bg-red-600 px-6 py-2.5 sm:px-3.5 sm:before:flex-1">
     <p class="text-sm/6 text-center w-full text-white">
       <RouterLink :to="`/organizations/${organizationPaymentDue.id}/billing`">

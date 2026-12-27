@@ -1,4 +1,4 @@
-VERSION := 0.2.28
+VERSION := 0.2.29
 GO_MODULE = $(shell cat go.mod | grep module | cut -d ' ' -f2)
 DIST_DIR = dist
 
