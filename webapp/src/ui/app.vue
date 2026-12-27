@@ -10,22 +10,10 @@
   </div>
 
 
-  <div class="flex z-[100] w-full fixed items-center gap-x-6 bg-red-600 px-6 py-2.5 sm:px-3.5 sm:before:flex-1">
-    <p class="text-sm/6 text-center w-full text-white">
-      <strong class="font-semibold">
-        markdown.ninja is shutting down on 2027-03-21. <a href="https://docs.markdown.ninja">Learn more here.</a>
-      </strong>
-    </p>
-  </div>
-
-  <div v-if="organizationPaymentDue" class="flex z-[100] w-full fixed items-center gap-x-6 bg-red-600 px-6 py-2.5 sm:px-3.5 sm:before:flex-1">
-    <p class="text-sm/6 text-center w-full text-white">
-      <RouterLink :to="`/organizations/${organizationPaymentDue.id}/billing`">
-        <strong class="font-semibold">
-          A payment has failed for your organization {{ organizationPaymentDue.name }}. Click here to regularize the situation
-          <span aria-hidden="true">&rarr;</span>
-        </strong>
-      </RouterLink>
+  <div class="flex z-[100] w-full fixed items-center bg-red-600">
+    <p class="text-xs sm:text-md text-center w-full text-white">
+        markdown.ninja is shutting down on 2027-03-21.
+        <strong class="font-semibold underline"><a href="https://docs.markdown.ninja">Learn more here</a></strong>
     </p>
   </div>
 
