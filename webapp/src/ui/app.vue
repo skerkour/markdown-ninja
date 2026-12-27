@@ -12,7 +12,7 @@
 
   <div class="flex z-[100] w-full fixed items-center bg-red-600">
     <p class="text-xs sm:text-base text-center w-full text-white">
-        markdown.ninja is shutting down on <strong class="font-semibold">2027-03-21</strong>.
+        markdown.ninja is shutting down on <strong class="font-semibold">2027-03-15</strong>.
         <strong class="font-semibold underline"><a href="https://docs.markdown.ninja">Learn more here</a></strong>
     </p>
   </div>
