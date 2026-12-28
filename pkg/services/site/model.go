@@ -19,8 +19,8 @@ const (
 	AuthCodeAlphabet = "0123456789"
 	// AuthCodeLength is the length in characters of the email verification code sent during subscription or login
 	AuthCodeLength    = 8
-	SignupMaxAttempts = 5
-	LoginMaxAttempts  = 5
+	SignupMaxAttempts = 3
+	LoginMaxAttempts  = 3
 
 	// allows for file size up to 999,999,999,999 bytes
 	RangeHeaderMaxSize = 31
