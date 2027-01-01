@@ -58,7 +58,7 @@ func (transformer absoluteUrlsAstTransformer) Transform(node *ast.Document, read
 
 			img := node.(*ast.Image)
 
-			if strings.HasPrefix(strings.TrimSpace(string(img.Destination)), "/") {
+			if destination := strings.TrimSpace(string(img.Destination)); strings.HasPrefix(destination, "/") && !strings.HasPrefix(destination, "//") {
 				img.Destination = []byte(transformer.websiteBaseUrl + string(img.Destination))
 				// url, err := url.Parse(string(img.Destination))
 				// if err != nil {
@@ -72,7 +72,7 @@ func (transformer absoluteUrlsAstTransformer) Transform(node *ast.Document, read
 
 			link := node.(*ast.Link)
 
-			if strings.HasPrefix(strings.TrimSpace(string(link.Destination)), "/") {
+			if destination := strings.TrimSpace(string(link.Destination)); strings.HasPrefix(destination, "/") && !strings.HasPrefix(destination, "//") {
 				link.Destination = []byte(transformer.websiteBaseUrl + string(link.Destination))
 				// url, err := url.Parse(string(link.Destination))
 				// if err != nil {

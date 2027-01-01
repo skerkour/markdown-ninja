@@ -4,6 +4,19 @@ import (
 	"testing"
 )
 
+func TestToHtmlEmailProtocolRelativeURLs(t *testing.T) {
+	input := "[link](//example.org/page) ![image](//cdn.example.org/image.png)"
+	expected := "<p><a href=\"//example.org/page\">link</a> <img src=\"//cdn.example.org/image.png\" alt=\"image\" /></p>\n"
+
+	output, err := ToHtmlEmail("https://markdown.ninja", input)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if output != expected {
+		t.Fatalf("got %q, want %q", output, expected)
+	}
+}
+
 func TestMarkdown(t *testing.T) {
 	input := `
     <!-- this is a comment before title -->
